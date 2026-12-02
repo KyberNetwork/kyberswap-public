@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KyberSwap iframe embed example</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px 16px;
+        background: #0f0f0f;
+        color: #f5f5f5;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      main {
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      iframe {
+        display: block;
+        width: 100%;
+        height: 640px;
+        border: 0;
+        border-radius: 16px;
+        background: #0f0f0f;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>KyberSwap on your site</h1>
+      <!--
+        clientId is required: it identifies your integration. Replace it with your own.
+        See README.md for the other supported parameters.
+      -->
+      <iframe
+        title="KyberSwap"
+        src="https://kyberswap.com/partner-swap?clientId=your-client-id&chainId=1"
+        allow="clipboard-read; clipboard-write; web-share"
+      ></iframe>
+    </main>
+  </body>
+</html>

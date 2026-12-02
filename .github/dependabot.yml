@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Keep the examples on the latest published KyberSwap widgets.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: '@kyberswap/*'
+    groups:
+      kyberswap:
+        patterns:
+          - '@kyberswap/*'
