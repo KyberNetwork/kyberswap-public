@@ -9,9 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@kyberswap/liquidity-widgets": "^1.1.31",
-    "@kyberswap/pancake-liquidity-widgets": "^2.1.3",
-    "@kyberswap/zap-migration-widgets": "^1.0.12",
+    "@kyberswap/liquidity-widgets": "^1.1.32",
+    "@kyberswap/pancake-liquidity-widgets": "^2.1.4",
+    "@kyberswap/zap-migration-widgets": "^1.0.14",
     "@tanstack/react-query": "5.22.2",
     "buffer": "^6.0.3",
     "react": "^18.3.1",
