@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChainId, Dex, ZapMigration as ZapMigrationWidget } from '@kyberswap/zap-migration-widgets'
+import { ChainId, PoolType, ZapMigration as ZapMigrationWidget } from '@kyberswap/zap-migration-widgets'
 import '@kyberswap/zap-migration-widgets/dist/style.css'
 import { useAccount, useChainId, useSwitchChain, useWalletClient } from 'wagmi'
 
@@ -8,11 +8,11 @@ import { Field, enumOptions } from '../components/Field'
 import { Modal } from '../components/Modal'
 import { sendWidgetTransaction } from '../sendTransaction'
 
-const DEXES = enumOptions(Dex as unknown as Record<string, string | number>)
+const POOL_TYPES = enumOptions(PoolType)
 
 interface Side {
-  dex: Dex
-  poolId: string
+  poolType: number
+  poolAddress: string
   positionId: string
 }
 
@@ -20,9 +20,13 @@ function SideFields({ id, title, value, onChange }: { id: string; title: string;
   return (
     <fieldset className="side">
       <legend>{title}</legend>
-      <Field label="Protocol" htmlFor={`${id}-dex`}>
-        <select id={`${id}-dex`} value={value.dex} onChange={e => onChange({ ...value, dex: Number(e.target.value) })}>
-          {DEXES.map(option => (
+      <Field label="Protocol" htmlFor={`${id}-protocol`}>
+        <select
+          id={`${id}-protocol`}
+          value={value.poolType}
+          onChange={e => onChange({ ...value, poolType: Number(e.target.value) })}
+        >
+          {POOL_TYPES.map(option => (
             <option key={option.value} value={option.value}>
               {option.name}
             </option>
@@ -30,7 +34,11 @@ function SideFields({ id, title, value, onChange }: { id: string; title: string;
         </select>
       </Field>
       <Field label="Pool address" htmlFor={`${id}-pool`}>
-        <input id={`${id}-pool`} value={value.poolId} onChange={e => onChange({ ...value, poolId: e.target.value })} />
+        <input
+          id={`${id}-pool`}
+          value={value.poolAddress}
+          onChange={e => onChange({ ...value, poolAddress: e.target.value })}
+        />
       </Field>
       <Field label="Position id" htmlFor={`${id}-position`}>
         <input
@@ -52,10 +60,10 @@ export default function ZapMigration() {
 
   const [open, setOpen] = useState(false)
   const [chainId, setChainId] = useState(String(ChainId.Ethereum))
-  const [from, setFrom] = useState<Side>({ dex: Dex.DEX_UNISWAPV3, poolId: '', positionId: '' })
-  const [to, setTo] = useState<Side>({ dex: Dex.DEX_UNISWAPV3, poolId: '', positionId: '' })
+  const [from, setFrom] = useState<Side>({ poolType: PoolType.DEX_UNISWAPV3, poolAddress: '', positionId: '' })
+  const [to, setTo] = useState<Side>({ poolType: PoolType.DEX_UNISWAPV3, poolAddress: '', positionId: '' })
 
-  const ready = chainId && from.poolId && from.positionId && to.poolId
+  const ready = chainId && from.poolAddress && from.positionId && to.poolAddress
 
   return (
     <section className="card">
@@ -80,9 +88,9 @@ export default function ZapMigration() {
       {open && (
         <Modal onClose={() => setOpen(false)}>
           <ZapMigrationWidget
-            chainId={Number(chainId) as ChainId}
-            from={{ dex: from.dex, poolId: from.poolId, positionId: from.positionId }}
-            to={{ dex: to.dex, poolId: to.poolId, positionId: to.positionId || undefined }}
+            chainId={Number(chainId)}
+            from={{ poolType: from.poolType, poolAddress: from.poolAddress, positionId: from.positionId }}
+            to={{ poolType: to.poolType, poolAddress: to.poolAddress, positionId: to.positionId || undefined }}
             // Identifies your integration to KyberSwap. Use your own client id.
             client="zap-widget-example"
             connectedAccount={{ address, chainId: walletChainId ?? defaultChainId }}

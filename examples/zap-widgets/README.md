@@ -31,7 +31,6 @@ Open the URL Vite prints (usually `http://localhost:5173`). Add `?zap=zap-in`, `
 | `src/examples/PancakeZapIn.tsx` | `@kyberswap/pancake-liquidity-widgets` |
 | `src/sendTransaction.ts` | Sends the transaction a widget builds and returns its hash |
 | `src/wagmi.ts` | Chains and wallet connectors |
-| `src/polyfills.ts` | Sets the `Buffer` global the Pancake widget needs |
 | `src/components/` | Connect button, modal and form field used by the examples |
 
 Each file in `src/examples/` stands on its own: copy the one you need together with `sendTransaction.ts`.
@@ -39,7 +38,6 @@ Each file in `src/examples/` stands on its own: copy the one you need together w
 ## How it works
 
 - **Styles**: every widget ships its CSS separately. Import `@kyberswap/<package>/dist/style.css` once.
-- **`Buffer` polyfill**: the Pancake widget's dependencies need the Node `Buffer` global. Add the [`buffer`](https://www.npmjs.com/package/buffer) package and import `src/polyfills.ts` first in your entry file.
 - **Wallet**: the zap in and zap migration widgets don't talk to the wallet. They receive `connectedAccount` (`address` and `chainId`) and call back when they need something:
   - `onConnectWallet`: open your connect flow.
   - `onSwitchChain`: switch the wallet to the pool's chain.
